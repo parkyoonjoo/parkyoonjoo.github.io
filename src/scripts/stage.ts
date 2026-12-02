@@ -401,6 +401,7 @@ export function initStage() {
     (a, b) => Number(a.dataset.word) - Number(b.dataset.word),
   );
   const sparkle = stage.querySelector<HTMLElement>('[data-sparkle]')!;
+  const scrollHint = document.querySelector<HTMLElement>('[data-scroll-hint]');
 
   let metrics = computeMetrics();
   const variant = readVariant();
@@ -422,6 +423,9 @@ export function initStage() {
     const p = progress();
     if (!force && p === lastP) return;
     lastP = p;
+
+    // 스크롤 안내: 한 번 스크롤하면 사라지고 다시 나오지 않는다
+    if (scrollHint && p > 0.01) scrollHint.classList.add('is-gone');
 
     // 손: 회전·크기 변화 없이 위치만, 두 손이 같은 진행도로 동시에
     const t = easeOut(clamp01(p / TOUCH_AT));

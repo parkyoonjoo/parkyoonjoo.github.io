@@ -71,6 +71,8 @@ const cells = [...sparkleCells].sort((a, b) => a.dist_px - b.dist_px);
     <div class="viewport">
       <!-- ⓪ 맨 아래 레이어: 점 별 + 별똥별 (배경 단어·손·반짝이보다 모두 뒤) -->
       <canvas class="sky" data-sky aria-hidden="true"></canvas>
+      <!-- 처음 화면에만: 스크롤하라는 작은 안내. 조금이라도 스크롤하면 사라짐 -->
+      <p class="scroll-hint" data-scroll-hint aria-hidden="true"><span>scroll down</span></p>
       <div
         class="stage"
         data-stage
@@ -220,6 +222,48 @@ const cells = [...sparkleCells].sort((a, b) => a.dist_px - b.dist_px);
     height: 100vh;
     height: 100svh;
     overflow: hidden;
+  }
+
+  /* 스크롤 안내: 아주 작게, 화면 정중앙, 흰색으로 천천히 깜빡임 */
+  .scroll-hint {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 6;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #fff;
+    white-space: nowrap;
+    pointer-events: none;
+    transition:
+      opacity 500ms ease,
+      visibility 0s linear 500ms;
+  }
+
+  .scroll-hint span {
+    display: inline-block;
+    animation: hint-blink 1.8s ease-in-out infinite;
+  }
+
+  @keyframes hint-blink {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .scroll-hint.is-gone {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .home.is-final .scroll-hint {
+    display: none;
   }
 
   .sky {
